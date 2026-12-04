@@ -18,6 +18,8 @@ La landing publica metadatos Open Graph y Twitter con una imagen social propia, 
 
 Los menús se publican con `X-Robots-Tag: noindex, follow` y el admin con `X-Robots-Tag: noindex, nofollow`. `vercel.json` versiona esos headers, las redirecciones de rutas, la canonicalización del alias `vercel.app` y los demás headers de seguridad; la redirección de `www` pertenece a Vercel Domains.
 
+Los documentos exactos `/` y `/menu/corpo/` permiten mostrarse dentro del portfolio de VALMA mediante `frame-ancestors https://valmagraphic.com`. El permiso está limitado a ese origen HTTPS y conserva las demás directivas CSP. El resto de las rutas rechaza la incrustación con `frame-ancestors 'none'` y `X-Frame-Options: DENY`.
+
 La firma compartida `src/components/VntSignature.astro` enlaza a
 `https://vntagencia.com/r/el-faraon`, cuyo destino administra VNT.
 `data-vnt-signature` identifica la firma para su verificación; el SVG y la
