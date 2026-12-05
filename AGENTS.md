@@ -10,6 +10,7 @@ El Faraon is an Astro/Supabase digital menu. The operational QR menu is the prim
 - `/menu/`: temporary redirect to `/`; do not expose location-menu links there.
 - `/menu/corpo/` and `/menu/teleinde/`: active operational QR menus; deployment headers must keep `noindex, follow`.
 - `/admin/`: static operational menu-content CMS; deployment headers must keep `noindex, nofollow`.
+- Only the exact documents `/` and `/menu/corpo/` allow embedding, with `https://valmagraphic.com` and `https://vntagencia.com` as the permitted frame ancestors. All other paths deny embedding.
 
 ### Stack
 

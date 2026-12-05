@@ -573,16 +573,25 @@
 
   .landing-footer {
     display: grid;
-    min-height: 8.5rem;
-    place-items: center;
-    gap: 0.5rem;
-    box-sizing: border-box;
-    padding: 1.5rem 1.25rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.4375rem 1rem;
+    min-height: 11.5625rem;
+    padding: 1.875rem 6.41% 0.8125rem;
     background: var(--color-page);
   }
 
   .landing-footer > img {
-    width: min(58vw, 14.125rem);
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: clamp(14.55rem, 26.25vw, 23.625rem);
+    max-width: 100%;
+  }
+
+  .landing-footer__legal {
+    color: rgb(242 242 242 / 70%);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
   }
 
   @media (min-width: 960px) {
@@ -620,6 +629,22 @@
 
     .landing-section--contact {
       min-height: 24.625rem;
+    }
+
+    .landing-footer {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: end;
+      min-height: 14.75rem;
+      padding: 1.4375rem 7.5% 3.6875rem;
+    }
+
+    .landing-footer > img {
+      grid-area: 1 / 2;
+      align-self: start;
+    }
+
+    .landing-footer__legal {
+      grid-area: 1 / 1;
     }
   }
 
@@ -917,15 +942,18 @@
       text-align: center;
     }
 
-    .landing-footer {
-      min-height: 7.25rem;
-      padding: 1.5rem 1.25rem;
+    .landing-footer > img {
+      margin-inline-end: 0.8125rem;
     }
 
-    .landing-footer > img {
-      width: 10.875rem;
-      height: 4.25rem;
-      object-fit: contain;
+    .landing-footer__legal {
+      color: #c7d4d5;
+      font-size: 0.5625rem;
+      line-height: 0.8125rem;
+    }
+
+    .landing-footer__legal span {
+      display: block;
     }
 
     @keyframes landing-mobile-nav-content-enter {
@@ -1112,17 +1140,6 @@
       color: var(--color-ink);
       font-size: 1rem;
       line-height: 1.4;
-    }
-
-    .landing-footer {
-      min-height: 7.25rem;
-      padding: 1.5rem 1.25rem;
-    }
-
-    .landing-footer > img {
-      width: 10.875rem;
-      height: 4.25rem;
-      object-fit: contain;
     }
   }
   .page-shell {
@@ -2143,5 +2160,13 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) max-content;
     column-gap: 0.75rem;
+  }
+}
+
+/* Solo para la ficha incrustada de VNT. No cambia cómo se usa el sitio real. */
+@media (forced-colors: none) {
+  html[data-vnt-preview] {
+    scrollbar-width: thin;
+    scrollbar-color: #554b63 #191320;
   }
 }
