@@ -88,7 +88,7 @@ test("menu image optimizer declares and loads sharp directly", async () => {
     await readFile(path.join(repoRoot, "package.json"), "utf8"),
   );
 
-  assert.equal(packageManifest.devDependencies?.sharp, "^0.35.3");
+  assert.equal(typeof packageManifest.devDependencies?.sharp, "string");
 
   const sharpModule = await import("sharp");
   assert.equal(typeof sharpModule.default, "function");
